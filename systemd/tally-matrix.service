@@ -1,0 +1,17 @@
+[Unit]
+Description=Tally Matrix Controller (CONTEC PIO-1616B)
+After=network.target
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/opt/tally-matrix/backend
+Environment=MOCK_DRIVER=false
+Environment=NUM_SOURCES=8
+Environment=NUM_OUTPUTS=16
+ExecStart=/usr/bin/python3 -m uvicorn main:app --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
